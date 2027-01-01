@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 236 100% 4%;
+    --foreground: 0 0% 100%;
+    --card: 236 100% 7%;
+    --card-foreground: 0 0% 100%;
+    --popover: 236 100% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 236 100% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 100% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 100% 12%;
+    --muted-foreground: 232 40% 78%;
+    --accent: 236 100% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 236 80% 20%;
+    --input: 236 80% 20%;
+    --ring: 236 100% 65%;
+    --radius: 1rem;
+    --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-body antialiased; overflow-x: hidden; }
+  ::selection { background: #0a1cff; color: #fff; }
+}
+
+@layer utilities {
+  .text-outline { -webkit-text-stroke: 1.5px rgba(255,255,255,0.5); color: transparent; }
+  .glow-border { box-shadow: 0 0 0 1px rgba(60,80,255,0.35), 0 20px 60px -20px rgba(10,28,255,0.55); }
+}
+
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(var(--float-y, 7px)); } }
+.float-item { animation: float-y 5s ease-in-out infinite; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 32s linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  .float-item { animation: none; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor, body.custom-cursor a, body.custom-cursor button { cursor: none; }
+}

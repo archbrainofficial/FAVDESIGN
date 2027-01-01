@@ -1,0 +1,61 @@
+{
+  "name": "ContactMessage",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Sender's name",
+      "maxLength": 120
+    },
+    "email": {
+      "type": "string",
+      "description": "Sender's email address",
+      "maxLength": 200
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "Graphic Design",
+        "Social Media Management",
+        "Design Coaching",
+        "Something else"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "gray"
+      ],
+      "description": "Type of project"
+    },
+    "message": {
+      "type": "string",
+      "description": "Message body",
+      "maxLength": 4000
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "project_type",
+    "message"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
